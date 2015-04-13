@@ -9,7 +9,7 @@ At the heart of the validator class is the <code>make()</code> method which acce
 
 There are two different ways to set up rules:
 
-###<a name="multiple-vs-single-rules"></a>Multiple vs Single Rules
+##<a name="multiple-vs-single-rules"></a>Multiple vs Single Rules
 The most basic form of rule binding is a single rule per form element:
 
 ```php
@@ -29,7 +29,7 @@ $rules = array(
 
 This allows you to couple a lot of simple rules to create some quite useful validation. The rules you can use are:
 
-###<a name="rules"></a>Rules
+##<a name="rules"></a>Rules
 There are many types of validation rules:
 
 * [accepted](#rule-accepted)
@@ -52,10 +52,10 @@ There are many types of validation rules:
 * [required](#rule-required)
 * [url](#rule-url)
 
-####<a name="rule-accepted"></a>Accepted
+###<a name="rule-accepted"></a>Accepted
 This checks to see that a field has a value that is one of '1' (the string 1), 'y', 'yes', or 'checked'
 
-####<a name="rule-after"></a>After
+###<a name="rule-after"></a>After
 The <code>after</code> rule is given a date and the value is checked to see if it contains a date after the one in the rule. Note that dates are parsed by the <code>strtotime()</code> function so they should be in a format that PHP can understand.
 The usage is:
 
@@ -63,22 +63,22 @@ The usage is:
 'birth' => array('after:2000-01-01'),
 ```
 
-####<a name="rule-alpha"></a>Alpha
+###<a name="rule-alpha"></a>Alpha
 This rule checks that a fields value consists only of letters or spaces, using the regular expression <code>\p{L}</code> to check for letters instead of the older and incorrect <code>[a-z]</code>
 
-####<a name="rule-alpha_apos"></a>Alpha_Apos
+###<a name="rule-alpha_apos"></a>Alpha_Apos
 This rule is like the alpha rule but also allows apostrophes, to account for names like *O'Reilly*, for example
 
-####<a name="rule-alpha_dash"></a>Alpha_Dash
+###<a name="rule-alpha_dash"></a>Alpha_Dash
 Like the alpha rule, but it allows for hyphens and underscores also.
 
-####<a name="rule-alpha_numeric"></a>Alpha_Numeric
+###<a name="rule-alpha_numeric"></a>Alpha_Numeric
 Like the alpha rule but allows for numbers, including the characters <code>. - +</code>
 
-####<a name="rule-before"></a>Before
+###<a name="rule-before"></a>Before
 The before rule behaves the same as the <code>[after](#rule-after)</code> rule, but checks that the field date is before the one specified in the rule
 
-####<a name="rule-between"></a>Between
+###<a name="rule-between"></a>Between
 The between rule checks that the given fields value is a number (floating point values are allowed too) between two given values:
 
 ```php
@@ -87,7 +87,7 @@ The between rule checks that the given fields value is a number (floating point 
 
 Note that the field value will be converted to a number by the normal PHP parsing rules, so a value of <code>123abc</code> becomes <code>(int)123</code>
 
-####<a name="rule-confirmed"></a>Confirmed
+###<a name="rule-confirmed"></a>Confirmed
 The Confirmed rule can be used to check that one field matches another, e.g. for passwords or email checking. The usage is:
 
 ```php
@@ -96,52 +96,52 @@ The Confirmed rule can be used to check that one field matches another, e.g. for
 
 This rule will fail if either the named field does not exist or its value does not match the field this rule is being applied to.
 
-####<a name="rule-email"></a>Email
+###<a name="rule-email"></a>Email
 The email rule uses the internal <code>filter_var()</code> functionality to determine if the specified value is a valid email address. This is always preferred over [attempting to validate an email address with a regular expression](https://www.google.co.uk/search?q=why+not+to+validate+an+email+with+a+regex&oq=why+not+to+validate+an+email+with+a+regex).
 
-####<a name="rule-in"></a>In
+###<a name="rule-in"></a>In
 This rule checks that the given field value is within a finite range of values:
 
 ```php
 'gender' => array('in:male:female:other'),
 ```
 
-####<a name="rule-ip"></a>IP
+###<a name="rule-ip"></a>IP
 The ip rule checks that the field value is a valid IPv4 or IPv6 formatted address, using the internal <code>filter_var()</code> function of PHP
 
-####<a name="rule-min"></a>Min
+###<a name="rule-min"></a>Min
 This rule checks a given field value is ≥ the value specified in the rule:
 
 ```php
 'age' = array('min:18'),
 ```
 
-####<a name="rule-max"></a>Max
+###<a name="rule-max"></a>Max
 This is like the min rule but checks that a field value is ≤ the one specified in the rule.
 
 ```php
 'age' = array('max:100'),
 ```
 
-####<a name="rule-numeric"></a>Numeric
+###<a name="rule-numeric"></a>Numeric
 The numeric rule just checks that the field value is recognised by PHP as being a number.
 
-####<a name="rule-phone"></a>Phone
+###<a name="rule-phone"></a>Phone
 The phone rule checks that the field is at least 8 characters long and is made up of digits, spaces, or plus and minus sign.
 
-####<a name="rule-regex"></a>Regex
+###<a name="rule-regex"></a>Regex
 The regex rule is fairly complicated, and allows you to create a regular expression by which you validate the user input. So, for example, to validate a valid UK postcode:
 
 ```php
 'postcode' => array('required', 'regex:/^([a-pr-uwyz][a-hk-y]{0,1}\d[\da-hjkst]{0,1} \d[abd-hjlnp-uw-z]{2})$/i'),
 ```
-####<a name="rule-required"></a>Required
+###<a name="rule-required"></a>Required
 Probably the most necessary rule, this checks that a field exists in the posted data and has a non-empty value.
 
-####<a name="rule-url"></a>URL
+###<a name="rule-url"></a>URL
 This rule uses the internal PHP <code>filter_var()</code> function to check that the field value is a valid URL.
 
-###<a name="failure-messages"></a>Failure Messages
+##<a name="failure-messages"></a>Failure Messages
 The message that gets returned and made available in your view when a field fails the validation process is set out in the <code>/maverick/config/validator.php</code> file.
 
 The format of these uses <code>%s</code> as placeholders. The first one is the name of the field, the second is the first argument of the rule, the third is the second argument, and so on. So, for example, the between rule uses 3 <code>%s</code> placeholders because it accepts two arguments:
@@ -152,7 +152,7 @@ The format of these uses <code>%s</code> as placeholders. The first one is the n
 
 You can change these messages as your application requires. Currently there is no provision to allow for custom validation messages per form.
 
-###<a name="displaying-errors"></a>Displaying Errors
+##<a name="displaying-errors"></a>Displaying Errors
 There are a few different ways to display or return error messages in your view. The simplest and probably the most useful is to just show the first error for a given field:
 
 ```php
@@ -178,7 +178,7 @@ validator::get_error_count();
 
 You could use this in your view to determine how best to display errors if there are a lot of them, for example.
 
-####<a name="wrapping-tags-around-errors"></a>Wrapping Tags Around Errors
+###<a name="wrapping-tags-around-errors"></a>Wrapping Tags Around Errors
 Displaying an error as-is might not be what you always want, and it may be beneficial to wrap your individual errors with custom HTML tags or other text. For this, both of the error methods mentioned above can take an optional second argument that is an array containing the opening and closing tags:
 
 ```php
