@@ -12,8 +12,8 @@ MaVeriCk is a lightweight PHP MVC framework, that comes with the typical feature
 This documentation will instruct on how to get it set up on a server and how to use it.
 
 ## Contents
-* [Installing](#installing)
-	* [Installing Composer Modules](#installing-composer-modules)
+* [Installing](https://github.com/AshleyJSheridan/maverick/wiki/Installing)
+	* [Installing Composer Modules](https://github.com/AshleyJSheridan/maverick/wiki/Installing#composer-modules)
 * [Configuration](#configuration)
 	* [Retrieving Config Settings](#retrieving-config-settings)
 * [Routing](#routing)
