@@ -13,6 +13,7 @@ This documentation will instruct on how to get it set up on a server and how to 
 
 ## Contents
 * [Installing](#installing)
+	* [Installing Composer Modules](#installing-composer-modules)
 * [Configuration](#configuration)
 	* [Retrieving Config Settings](#retrieving-config-settings)
 * [Routing](#routing)
