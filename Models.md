@@ -9,7 +9,7 @@ $data = content::get_all_from_test_table();
 
 One thing to note is that all methods in a model class should be static.
 
-###<a name="select-queries"></a>Select Queries
+##<a name="select-queries"></a>Select Queries
 Selects are generally the most typical types of queries in a website, and a simple one to retrieve all records in a given table would look like this:
 
 ```php
@@ -34,7 +34,7 @@ If you want to specify individual fields you want to fetch, or even use function
 
 This is particularly useful if you're using aggregate functions in your queries.
 
-####<a name="where-clauses"></a>WHERE Clauses
+###<a name="where-clauses"></a>WHERE Clauses
 To add a <code>WHERE</code> clause to your query, you could chain on the <code>where()</code> method:
 
 ```php
@@ -72,7 +72,7 @@ There are two more types of <code>WHERE</code> clauses, and these have additiona
 
 These accept a field as the first parameter and an array of values as the second. The array will be passed to PDO as a series of parameters.
 
-####<a name="join-clauses"></a>JOIN Clauses
+###<a name="join-clauses"></a>JOIN Clauses
 When you need to join additional tables it will be necessary to chain on a <code>join()</code> call. This takes on the following syntax:
 
 ```php
@@ -100,14 +100,14 @@ Joins can be any of the following type:
 
 And the method calls are named as after the type of join.
 
-####<a name="group-by-clause"></a>GROUP BY Clause
+###<a name="group-by-clause"></a>GROUP BY Clause
 When you want to group the results, you would use this clause. It takes the following syntax:
 
 ```php
 ->groupBy('field')
 ```
 
-####<a name="order-by-clauses"></a>ORDER BY Clause
+###<a name="order-by-clauses"></a>ORDER BY Clause
 When you need to order the results, you would add an <code>orderBy()</code> to your query chain. You can specify as many of these as you need, and the query builder will add them to the resulting query.
 
 ```php
@@ -116,7 +116,7 @@ When you need to order the results, you would add an <code>orderBy()</code> to y
 
 The direction is one of either <code>asc</code> or <code>desc</code> and specifies how this field is organised.
 
-###<a name="insert-queries"></a>INSERT Queries
+##<a name="insert-queries"></a>INSERT Queries
 Insert calls take a simple form, and will only use the <code>table()</code> and <code>insert()</code> calls:
 
 ```php
@@ -139,7 +139,7 @@ $insert = db::table('table_name')
 
 The query builder will look at the type of array you've passed it and determine how to deal with the data.
 
-###<a name="update-queries"></a>UPDATE Queries
+##<a name="update-queries"></a>UPDATE Queries
 An update query is like an insert, with the exception of a <code>WHERE</code> clause which limits the scope of the updates:
 
 ```php
@@ -150,7 +150,7 @@ $update = db::table('test')
 
 The main difference is that the array passed to <code>update()</code> is a single dimension only.
 
-###<a name="delete-queries"></a>DELETE Queries
+##<a name="delete-queries"></a>DELETE Queries
 These are even simplere, and just accept a <code>table()</code>, a <code>where()</code> (or many), and a <code>delete()</code> call:
 
 ```php
