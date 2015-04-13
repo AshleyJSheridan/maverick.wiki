@@ -15,7 +15,7 @@ This documentation will instruct on how to get it set up on a server and how to 
 * [Installing](https://github.com/AshleyJSheridan/maverick/wiki/Installing)
 	* [Installing Composer Modules](https://github.com/AshleyJSheridan/maverick/wiki/Installing#composer-modules)
 * [Configuration](#configuration)
-	* [Retrieving Config Settings](#retrieving-config-settings)
+	* [Retrieving Config Settings](https://github.com/AshleyJSheridan/maverick/wiki/Configuration#retrieving-config-settings)
 * [Routing](#routing)
 	* [Route Arguments](#route-arguments)
 	* [POST and GET Routing](#post-and-get-routing)
