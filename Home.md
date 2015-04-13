@@ -43,14 +43,14 @@ This documentation will instruct on how to get it set up on a server and how to 
 * [Caching](https://github.com/AshleyJSheridan/maverick/wiki/Caching)
 * [Multiple Languages](https://github.com/AshleyJSheridan/maverick/wiki/Multiple-Languages)
 * [Error Logging](https://github.com/AshleyJSheridan/maverick/wiki/Error-Logging)
-* [Helpers](#helpers)
-	* [File Helper](#helpers-file)
-	* [Image Helper](#helpers-image)
-		* [Image Helper Write Method](#helpers-image-write)
-		* [Image Helper Effects Filters](#helpers-image-effects)
-	* [Form Helper](#helpers-form)
-		* [Defining Elements](#helpers-form-elements)
-		* [Overriding Element Snippets](#helpers-form-snippets)
+* [Helpers](https://github.com/AshleyJSheridan/maverick/wiki/Helpers)
+	* [File Helper](https://github.com/AshleyJSheridan/maverick/wiki/File-Helper)
+	* [Image Helper](https://github.com/AshleyJSheridan/maverick/wiki/Image-Helper)
+		* [Image Helper Write Method](https://github.com/AshleyJSheridan/maverick/wiki/Image-Helper#helpers-image-write)
+		* [Image Helper Effects Filters](https://github.com/AshleyJSheridan/maverick/wiki/Image-Helper#helpers-image-effects)
+	* [Form Helper](https://github.com/AshleyJSheridan/maverick/wiki/Form-Helper)
+		* [Defining Elements](https://github.com/AshleyJSheridan/maverick/wiki/Form-Helper#helpers-form-elements)
+		* [Overriding Element Snippets](https://github.com/AshleyJSheridan/maverick/wiki/Form-Helper#helpers-form-snippets)
 
 ## <a name="licensing"></a>Licensing
 MaVeriCk is available under the MIT License
