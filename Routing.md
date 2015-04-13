@@ -24,7 +24,7 @@ This would match the following requests made to the application:
 
 Regular expression matching in the routes can be a very powerful and flexible way of building your application.
 
-###<a name="route-arguments"></a>Route Arguments
+##<a name="route-arguments"></a>Route Arguments
 You can pass in arguments to your controller from matched parts of the route, and even construct strings that allow you to include multiple parts of a match by using the third argument to the <code>get()</code> method:
 
 ```php
@@ -39,7 +39,7 @@ If you wish to pass the matched URL parameters in as separate arguments, then yo
 route::get('articles/([a-z]{2})/([a-z]{2})', 'main_controller->articles', array('$1', '$2') );
 ```
 
-###<a name="post-and-get-routing"></a>POST and GET Routing
+##<a name="post-and-get-routing"></a>POST and GET Routing
 So, for example, imagine a form that posts to itself. You can have one route set up that just displays the form and does nothing more, and a second route that handles submitted data and processes it:
 
 ```php
@@ -55,7 +55,7 @@ If you want a route that responds to both GET and POST requests, then you can us
 route::any('', 'main_controller->home');
 ```
 
-###<a name="error-routing"></a>Error Routing
+##<a name="error-routing"></a>Error Routing
 You can capture (404 only at the moment) errors and push them to a specific controller with a route like this:
 
 ```php
@@ -64,7 +64,7 @@ route::error('404', 'main_controller->error');
 
 This allows you to set up a default action when there is a request to a route that does not yet exist.
 
-###<a name="route-pre-parsing"></a>Route Pre-Parsing
+##<a name="route-pre-parsing"></a>Route Pre-Parsing
 At times it may be necessary to pre-parse the requested URLs before the routing happens, such as when you want to automatically set the language of the application based on URL segments.
 
 In order to do this, you need to set a controller and method to call in your main config file, like this:
