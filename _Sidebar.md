@@ -21,6 +21,7 @@
 * [Views](https://github.com/AshleyJSheridan/maverick/wiki/Views)
 	* [View Headers](https://github.com/AshleyJSheridan/maverick/wiki/Views#headers)
 	* [Templating](https://github.com/AshleyJSheridan/maverick/wiki/Views#templating)
+	* [Custom Template Parsing](https://github.com/AshleyJSheridan/maverick/wiki/Views#custom_template_parsing)
 * [Form Validation](https://github.com/AshleyJSheridan/maverick/wiki/Form-Validation)
 	* [Multiple vs Single Rules](https://github.com/AshleyJSheridan/maverick/wiki/Form-Validation#multiple-vs-single-rules)
 	* [Rules](https://github.com/AshleyJSheridan/maverick/wiki/Form-Validation#rules)
