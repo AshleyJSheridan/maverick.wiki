@@ -1,3 +1,4 @@
+* [Home](https://github.com/AshleyJSheridan/maverick/wiki)
 * [Installing](https://github.com/AshleyJSheridan/maverick/wiki/Installing)
 	* [Installing Composer Modules](https://github.com/AshleyJSheridan/maverick/wiki/Installing#composer-modules)
 * [Configuration](https://github.com/AshleyJSheridan/maverick/wiki/Configuration)
