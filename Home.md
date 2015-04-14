@@ -1,4 +1,5 @@
 # MaVeriCk
+![MaVeriCk Logo](https://raw.githubusercontent.com/AshleyJSheridan/maverick/master/docs/img/large_w600.png)
 MaVeriCk is a lightweight PHP MVC framework, that comes with the typical features required for small websites:
 
 
