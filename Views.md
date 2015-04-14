@@ -85,3 +85,66 @@ To use the I18n language functions in your templates, the following will use the
 ```
 
 The type of quotes (single or double) does not matter, either are accepted.
+
+## <a name="custom_template_parsing"></a> Custom Template Parsing
+
+There may be times when the two existing template methods aren't quite enough for you, and you need something a bit more specific. This can be achieved with custom template parsers.
+
+In order to add one, you need to first create a static method that will be the end result of a `preg_replace_callback()` call, like so:
+
+```php
+static function parse_handler_example($matches = array() )
+{
+	$char = '';
+	switch($matches[1])
+	{
+		case 'arrow':
+			$char = '→';
+			break;
+		case 'chess':
+			$char = '♔';
+			break;
+		case 'snowman':
+			$char = '☃';
+			break;
+	}
+	
+	if(strlen($char))
+		$matches[0] = str_repeat ($char, intval($matches[3]));
+	
+	return $matches[0];
+}
+```
+
+This would simply use a specific number of the special character as a replacement string.
+
+The next thing to do is register this method with the `view` class:
+
+```php
+$view = view::make('home')->parse_handler('custom_snippet', 'main_controller->parse_handler_example')->render(true, true);
+```
+
+Which adds in this method as a handler for all template snippets that begin with `{{custom_snippet:`. You would then use it in your templates with:
+
+```html
+{{custom_snippet:arrow:5}}
+
+{{custom_snippet:snowman:15}}
+```
+
+Which would output the following:
+
+```
+→→→→→
+☃☃☃☃☃☃☃☃☃☃☃☃☃☃☃ 
+```
+
+The callback can be passed between 1 and 3 matched arguments, consisting of letters, numbers, and underscores. The parameters are passed on into the array in your static method with the following indexes:
+
+* `1` is your first parameter
+* `3` is your second parameter
+* `5` is your third parameter
+
+Custom template parsers are run before variable parsers, but after I18n parsers, so bear that in mind if you're relying on specific content to be in your template that your custom parsers might need.
+
+If you add several custom template parsers, each one will be run in the order you added it.
