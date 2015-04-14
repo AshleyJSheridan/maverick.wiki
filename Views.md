@@ -121,7 +121,7 @@ This would simply use a specific number of the special character as a replacemen
 The next thing to do is register this method with the `view` class:
 
 ```php
-$view = view::make('home')->parse_handler('custom_snippet', 'main_controller->parse_handler_example')->render(true, true);
+$view = view::make('home')->parse_handler('custom_snippet', 'main_controller->parse_handler_example')->render(true);
 ```
 
 Which adds in this method as a handler for all template snippets that begin with `{{custom_snippet:`. You would then use it in your templates with:
