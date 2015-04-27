@@ -28,6 +28,14 @@ output($filename=null); // this outputs the image to the browser. Passing in a p
 write($text='', $x=0, $y=0, $width=0); // adds text to an image using the existing font, font size, and foreground colour
 
 effect($filter, $params = array(), $repeat = 1 ); // this applies a filter effect to the image, the list of effects and their parameters is below
+
+compare($img1, $img2, $level=5);
+/*
+* this is a static method which accepts two \helpers\image objects and returns a number that determines how visually similar the images are,
+* the lower the number the more similar
+* the third value determines how many chunks the image is broken into for comparison,
+* higher values means a more detailed comparison
+*/
 ```
 
 ##<a name="helpers-image-write"></a>Image Helper Write Method
