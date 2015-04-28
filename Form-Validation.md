@@ -50,6 +50,7 @@ There are many types of validation rules:
 * [phone](#rule-phone)
 * [regex](#rule-regex)
 * [required](#rule-required)
+* [size](#rule-size)
 * [url](#rule-url)
 
 ###<a name="rule-accepted"></a>Accepted
@@ -109,6 +110,19 @@ This rule checks that the given field value is within a finite range of values:
 ###<a name="rule-ip"></a>IP
 The ip rule checks that the field value is a valid IPv4 or IPv6 formatted address, using the internal <code>filter_var()</code> function of PHP
 
+###<a name="rule-mimes"></a>Mimes
+This checks that an uploaded file matches against a list of specified mime-types. Wildcard types are accepted, for example:
+
+```php
+'file' => array('required', 'mimes:jpeg:gif:image/png:text/*'),
+```
+
+This would check to see that the uploaded file is either a text type (such as `text/plain`, or `text/html`) or one of the following image types:
+
+* image/jpeg
+* image/gif
+* image/png
+
 ###<a name="rule-min"></a>Min
 This rule checks a given field value is ≥ the value specified in the rule:
 
@@ -116,12 +130,16 @@ This rule checks a given field value is ≥ the value specified in the rule:
 'age' = array('min:18'),
 ```
 
+If the field is a file upload, the filesize is checked. File sizes are measured in bytes.
+
 ###<a name="rule-max"></a>Max
 This is like the min rule but checks that a field value is ≤ the one specified in the rule.
 
 ```php
 'age' = array('max:100'),
 ```
+
+If the field is a file upload, the filesize is checked. File sizes are measured in bytes.
 
 ###<a name="rule-numeric"></a>Numeric
 The numeric rule just checks that the field value is recognised by PHP as being a number.
@@ -137,6 +155,14 @@ The regex rule is fairly complicated, and allows you to create a regular express
 ```
 ###<a name="rule-required"></a>Required
 Probably the most necessary rule, this checks that a field exists in the posted data and has a non-empty value.
+
+###<a name="rule-size"></a>Size
+This rule checks to see if a files' size or a string matches the exact value specified as the argument to the rule. File sizes are in bytes.
+
+```php
+'image' => array('size:1024'), // accepts a file of exactly 1MB
+'pin' => array('size:4'), // accepts a pin of length exactly 4
+```
 
 ###<a name="rule-url"></a>URL
 This rule uses the internal PHP <code>filter_var()</code> function to check that the field value is a valid URL.
