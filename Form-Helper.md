@@ -80,7 +80,14 @@ The following parameters can be specified in the JSON string passed to the form 
 * `placeholder` - sets the placeholder text for elements that can use them
 * `class` - sets the class for the element
 * `id` - sets the id for an element, required only when using labels that don't wrap their element
-* `validation` - an array that currently accepts only 'required' as a value, which sets the `required` attribute on an element, more HTML5 validation rules will be added later
+* `validation` - an array of any of the following that set certain restrictions on the type of input they accept as valid:
+** 'required' - sets the `required` attribute on the element
+** 'size' - sets the size of the element
+** 'min' & 'max' - the minimum and maximum values for a number field
+** 'minlength' & 'maxlength' - set the minimum and maximum length of values for the element, or valid dates and time formats for `date` and `time` elements respectively
+** 'accept' - set this to a list of mime types that a file input element will accept
+** 'step' - the step increment for a number field
+* `spellcheck` - whether to enable spell checking on this field or not
 
 ## <a name="helpers-form-snippets"></a> Overriding Element Snippets
 You can override any of the HTML snippets found in the `/maverick/vendor/helpers/html/snippets` directory by specifying a directory of alternative snippets like so:
