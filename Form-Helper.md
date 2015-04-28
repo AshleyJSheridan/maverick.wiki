@@ -51,14 +51,22 @@ This gives the element a default value and a placeholder, and sets the `required
 Valid form element types are:
 
 * Checkbox (Input)
+* Color (Input)
+* Datalist (Input)
+* Date (Input)
 * Email (Input)
+* File (Input)
 * Hidden (Input)
 * Number (Input)
+* Password (Input)
 * Radio (Input)
 * Select
 * Submit (Input)
+* Tel (Input)
 * Text (Input)
-* File (Input)
+* Textarea
+* Time (Input)
+* URL (Input)
 
 More are planned to be added in the future.
 
