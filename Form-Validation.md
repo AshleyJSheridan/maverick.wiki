@@ -44,6 +44,7 @@ There are many types of validation rules:
 * [email](#rule-email)
 * [in](#rule-in)
 * [ip](#rule-ip)
+* [mimes](#rule-mimes)
 * [min](#rule-min)
 * [max](#rule-max)
 * [numeric](#rule-numeric)
