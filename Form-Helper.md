@@ -60,6 +60,7 @@ Valid form element types are:
 * Number (Input)
 * Password (Input)
 * Radio (Input)
+* Range (Input)
 * Select
 * Submit (Input)
 * Tel (Input)
