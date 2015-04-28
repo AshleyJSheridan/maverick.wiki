@@ -50,16 +50,22 @@ This gives the element a default value and a placeholder, and sets the `required
 
 Valid form element types are:
 
-* Checkbox
-* Email
-* Hidden
-* Number
-* Radio
+* Checkbox (Input)
+* Email (Input)
+* Hidden (Input)
+* Number (Input)
+* Radio (Input)
 * Select
-* Submit
-* Text
+* Submit (Input)
+* Text (Input)
+* File (Input)
 
 More are planned to be added in the future.
+
+## <a name="helpers-form-json-params"></a> Form JSON Parameters
+The following parameters can be specified in the JSON string passed to the form constructor:
+
+* 
 
 ## <a name="helpers-form-snippets"></a> Overriding Element Snippets
 You can override any of the HTML snippets found in the `/maverick/vendor/helpers/html/snippets` directory by specifying a directory of alternative snippets like so:
