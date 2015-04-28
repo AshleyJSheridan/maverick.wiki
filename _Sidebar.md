@@ -38,4 +38,5 @@
 		* [Image Helper Effects Filters](https://github.com/AshleyJSheridan/maverick/wiki/Image-Helper#helpers-image-effects)
 	* [Form Helper](https://github.com/AshleyJSheridan/maverick/wiki/Form-Helper)
 		* [Defining Elements](https://github.com/AshleyJSheridan/maverick/wiki/Form-Helper#helpers-form-elements)
+		* [Form JSON Parameters](https://github.com/AshleyJSheridan/maverick/wiki/Form-Helper#helpers-form-json-params)
 		* [Overriding Element Snippets](https://github.com/AshleyJSheridan/maverick/wiki/Form-Helper#helpers-form-snippets)
