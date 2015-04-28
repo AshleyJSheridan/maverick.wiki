@@ -124,6 +124,8 @@ This would check to see that the uploaded file is either a text type (such as `t
 * image/gif
 * image/png
 
+To make this rule more useful, it relies on the `\helpers\file` helper class to determine the file mime type (if the file was successfully uploaded to the temporary location, which it should be under normal circumstances) rather than rely on the mime type that is sent by the server. This makes the check more secure.
+
 ###<a name="rule-min"></a>Min
 This rule checks a given field value is ≥ the value specified in the rule:
 
