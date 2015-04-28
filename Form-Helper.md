@@ -65,7 +65,14 @@ More are planned to be added in the future.
 ## <a name="helpers-form-json-params"></a> Form JSON Parameters
 The following parameters can be specified in the JSON string passed to the form constructor:
 
-* 
+* `type` - required by every element, this indicates the element type
+* `value` - sets the value for elements that use a single value, such as text, hidden, or email inputs
+* `values`  - sets the values for elements that expect a series of values, such as select lists, or a group of checkboxes
+* `label` - sets the text to use in the label for the element (or the group label for checkboxes and radio buttons)
+* `placeholder` - sets the placeholder text for elements that can use them
+* `class` - sets the class for the element
+* `id` - sets the id for an element, required only when using labels that don't wrap their element
+* `validation` - an array that currently accepts only 'required' as a value, which sets the `required` attribute on an element, more HTML5 validation rules will be added later
 
 ## <a name="helpers-form-snippets"></a> Overriding Element Snippets
 You can override any of the HTML snippets found in the `/maverick/vendor/helpers/html/snippets` directory by specifying a directory of alternative snippets like so:
