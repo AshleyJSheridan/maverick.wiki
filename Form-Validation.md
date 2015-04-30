@@ -51,6 +51,9 @@ There are many types of validation rules:
 * [phone](#rule-phone)
 * [regex](#rule-regex)
 * [required](#rule-required)
+* [required_if](#rule-required_if)
+* [required_if_yes](#rule-required_if_yes)
+* [required_if_value](#rule-required_if_value)
 * [size](#rule-size)
 * [url](#rule-url)
 
@@ -158,6 +161,27 @@ The regex rule is fairly complicated, and allows you to create a regular express
 ```
 ###<a name="rule-required"></a>Required
 Probably the most necessary rule, this checks that a field exists in the posted data and has a non-empty value.
+
+###<a name="rule-required_if"></a>Required_if
+This rule will set a field as required only if another exists and is not empty. So, to make the `email` field mandatory only if the `contact_me` field is set:
+
+```php
+'email' => array('required_if:contact_me'),
+```
+
+###<a name="rule-required_if_yes"></a>Required_if_yes
+This rule is similar to the `required_if`, but it checks that the value of the second field is something that would pass with the `rule_accepted` rule (e.g. '1', 'yes', 'y', 'checked'):
+
+```php
+'email' => array('required_if_yes:contact_me'),
+```
+
+###<a name="rule-required_if_value"></a>Required_if_value
+This rule is like `required_if_yes` but you pass in another argument which is the value you want your second field to match before making your first one mandatory. You can use this to set a field as required if another field has a specific value when submitted:
+
+```php
+'colour' => array('required_if_value:vehicle:car'),
+```
 
 ###<a name="rule-size"></a>Size
 This rule checks to see if a files' size or a string matches the exact value specified as the argument to the rule. File sizes are in bytes.
