@@ -11,7 +11,7 @@ $elements = '{
 $form = new \helpers\html\form('name', $elements);
 ```
 
-You can specifiy more detailed form parameters by setting options on the `$form` elements directly. The options that can be set are:
+You can specifiy more detailed form parameters by setting options on the `$form` object directly. The options that can be set are:
 
 * `name` - the form name
 * `method` - either `get` or `post`
