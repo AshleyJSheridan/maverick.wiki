@@ -139,6 +139,24 @@ $insert = db::table('table_name')
 
 The query builder will look at the type of array you've passed it and determine how to deal with the data.
 
+If you need to retrieve the last automatically insert ID (from an `auto_inc` field) you can use the `->fetch()` call on the query object and it will return this value:
+
+```php
+$element_id = db::table('maverick_cms_form_elements')
+	->insert(array(
+		'form_id' => $form_id,
+		'element_name' => $element['name'],
+		'type' => $element['type'],
+		'display' => $element['display'],
+		'label' => $element['label'],
+		'placeholder' => $element['placeholder'],
+		'value' => $element['value'],
+		'display_order' => $element['display_order'],
+		'class' => $element['class'],
+		'html_id' => $element['html_id'],
+	))->fetch();
+```
+
 ##<a name="update-queries"></a>UPDATE Queries
 An update query is like an insert, with the exception of a <code>WHERE</code> clause which limits the scope of the updates:
 
