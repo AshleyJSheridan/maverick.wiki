@@ -7,6 +7,17 @@ Form validation is very important, and MaVeriCk takes advantage of the new valid
 
 At the heart of the validator class is the <code>make()</code> method which accepts an array of rules, one element per form element that you wish to validate.
 
+```php
+$rules = array(
+	'name' => array('required', 'between:2:50'),
+	'email' => array('required', 'email'),
+	'vehicle' => array('required'),
+	'colour' => array('required_if_value:vehicle:car'),
+);
+
+validator::make($rules);
+```
+
 There are two different ways to set up rules:
 
 ##<a name="multiple-vs-single-rules"></a>Multiple vs Single Rules
