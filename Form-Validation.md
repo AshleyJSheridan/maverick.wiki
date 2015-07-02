@@ -16,6 +16,11 @@ $rules = array(
 );
 
 validator::make($rules);
+
+if(validator::run())
+{
+	//...
+}
 ```
 
 There are two different ways to set up rules:
