@@ -156,6 +156,7 @@ $element_id = db::table('maverick_cms_form_elements')
 		'html_id' => $element['html_id'],
 	))->fetch();
 ```
+_note: this has been implemented on the CMS branch, and will shortly be ported to the master branch. The specific file is `/maverick/vendor/maverick/query.php` towards the end of the `result()` method_
 
 ##<a name="update-queries"></a>UPDATE Queries
 An update query is like an insert, with the exception of a <code>WHERE</code> clause which limits the scope of the updates:
