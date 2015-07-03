@@ -26,3 +26,10 @@ tree($dir=false); // creates a multi-dimensional array representing the director
 
 info(); // returns a stdClass object containing information on a file, such as mime type, creation dates, and permissions
 ```
+
+If you're attempting to use the `info()` call and it's not correctly detecting the file type, it may be the case that your PHP installation doesn't have a Magic MIME file available. If so, you can use your own and instruct your instance where to find it with:
+
+```php
+$file = new \helpers\file();
+$file->magic_file = '/path/to/magic/mime/file';
+```
