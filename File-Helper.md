@@ -10,6 +10,9 @@ The constructor can accept an optional string path, but this can be set later:
 
 ```php
 $file = new \helpers\file('/path/to/file');
+// or...
+$file = new \helpers\file();
+$file->path = '/path/to/file');
 ```
 
 The available methods for this class are:
