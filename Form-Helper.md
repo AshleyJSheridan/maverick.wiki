@@ -6,7 +6,7 @@ The basic usage is:
 ```php
 $elements = '{
 	//json array of elements
-}
+}';
 
 $form = new \helpers\html\form('name', $elements);
 ```
