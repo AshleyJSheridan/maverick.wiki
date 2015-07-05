@@ -5,7 +5,7 @@ The basic usage is:
 
 ```php
 $elements = '{
-	//json array of elements
+	//json element objects, each element is an array of properties
 }';
 
 $form = new \helpers\html\form('name', $elements);
