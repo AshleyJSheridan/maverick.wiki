@@ -72,6 +72,9 @@ There are two more types of <code>WHERE</code> clauses, and these have additiona
 
 These accept a field as the first parameter and an array of values as the second. The array will be passed to PDO as a series of parameters.
 
+###<a name="having-clauses"></a>HAVING Clauses
+The syntax of this method is the same as the standard WHERE method.
+
 ###<a name="join-clauses"></a>JOIN Clauses
 When you need to join additional tables it will be necessary to chain on a <code>join()</code> call. This takes on the following syntax:
 
