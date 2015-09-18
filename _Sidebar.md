@@ -12,6 +12,7 @@
 * [Models](https://github.com/AshleyJSheridan/maverick/wiki/Models)
 	* [Select Queries](https://github.com/AshleyJSheridan/maverick/wiki/Models#select-queries)
 		* [WHERE Clauses](https://github.com/AshleyJSheridan/maverick/wiki/Models#where-clauses)
+		* [HAVING Clauses](https://github.com/AshleyJSheridan/maverick/wiki/Models#having-clauses)
 		* [JOIN Clauses](https://github.com/AshleyJSheridan/maverick/wiki/Models#join-clauses)
 		* [GROUP BY Clause](https://github.com/AshleyJSheridan/maverick/wiki/Models#group-by-clause)
 		* [ORDER BY Clauses](https://github.com/AshleyJSheridan/maverick/wiki/Models#order-by-clauses)
