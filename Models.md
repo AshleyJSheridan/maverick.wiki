@@ -63,12 +63,29 @@ The condition part can be one of the following:
 
 Any other conditions mean the whole <code>where()</code> call is ignored.
 
-There are two more types of <code>WHERE</code> clauses, and these have additional chain methods by which to call them:
+There are more types of <code>WHERE</code> clauses, and these have additional chain methods by which to call them:
 
 ```php
-->whereIn('t.id', array(1,3))
-->whereNotIn('t.id', array(1,3))
+->whereIn('t.id', array(1,3) )
+->whereNotIn('t.id', array(1,3) )
+->whereLike('t.name', db::raw('jo') )
 ```
+The first two methods use the supplied arrays to create standard queries like:
+
+```sql
+WHERE t.id IN (1,3)
+WHERE t.id NOT IN (1,3)
+```
+
+The array values are automatically parameterised with PDO, there is no need to run the <code>cd::raw()</code> method on them first to force this.
+
+The <code>whereLike()</code> method creates a query like the following:
+
+```sql
+WHERE t.name LIKE '%jo%'
+```
+
+_Additional features for more fine-grained control over the placement of wildcards will be coming with future updates._
 
 These accept a field as the first parameter and an array of values as the second. The array will be passed to PDO as a series of parameters.
 
