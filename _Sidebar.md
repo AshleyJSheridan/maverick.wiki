@@ -17,6 +17,8 @@
 		* [GROUP BY Clause](https://github.com/AshleyJSheridan/maverick/wiki/Models#group-by-clause)
 		* [ORDER BY Clauses](https://github.com/AshleyJSheridan/maverick/wiki/Models#order-by-clauses)
 	* [Insert Queries](https://github.com/AshleyJSheridan/maverick/wiki/Models#insert-queries)
+		* [ORDER BY Clauses](https://github.com/AshleyJSheridan/maverick/wiki/Models#insert-ignore-queries)
+		* [ORDER BY Clauses](https://github.com/AshleyJSheridan/maverick/wiki/Models#insert--on-duplicate-key-update-queries)
 	* [Update Queries](https://github.com/AshleyJSheridan/maverick/wiki/Models#update-queries)
 	* [Delete Queries](https://github.com/AshleyJSheridan/maverick/wiki/Models#delete-queries)
 * [Views](https://github.com/AshleyJSheridan/maverick/wiki/Views)
