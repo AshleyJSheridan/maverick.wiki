@@ -176,7 +176,32 @@ $element_id = db::table('maverick_cms_form_elements')
 		'html_id' => $element['html_id'],
 	))->fetch();
 ```
-_note: this has been implemented on the CMS branch, and will shortly be ported to the master branch. The specific file is `/maverick/vendor/maverick/query.php` towards the end of the `result()` method_
+###<a name="insert-ignore-queries"></a>INSERT IGNORE Queries
+Sometimes you may need to perform inserts but ignore and discard rows that collide with primary keys or unique indexes. In these cases, the simplest option is to use the `INSERT IGNORE` method:
+
+```php
+$insert = db::table('table_name')
+	->insertIgnore(array('primary_key_field'=>'1234', 'field2'=>date("ymd His") ) );
+```
+
+If the primary key `1234` already exists in the `primary_key_field` then the insert will be discarded.
+
+###<a name="insert-on-duplicate-key-update-queries"></a>INSERT ... ON DUPLICATE KEY UPDATE Queries
+It's not always appropriate to just discard rows, and sometimes you may actually want to update a row if it exists, or insert it if it doesn't. For situations like these, the following can be used:
+
+```php
+$insert = array('group_name'=>$group_name);
+$update = array('group_name'=>$group_name);
+
+$group_id = db::table('groups')
+	->insertOnDuplicate($insert)
+	->updateOnDuplicate($update)
+	->get('id')
+		->fetch();
+```
+_Note the use of two new methods for inserting and updating the database. This is because the order of the chainable methods can be moved around to have the update one before the insert one, but the query builder will always know what to do_
+
+One key thing to remember here is that the field within the `get()` call (there should only be one field as this is still really an SQL insert query) is the primary key that will be used in the `id=LAST_INSERT_ID(id)` part of the query, to ensure that the primary key is not updated to a new one if the row is updated, which could lead to side effects in your application.
 
 ##<a name="update-queries"></a>UPDATE Queries
 An update query is like an insert, with the exception of a <code>WHERE</code> clause which limits the scope of the updates:
